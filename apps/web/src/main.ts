@@ -656,7 +656,41 @@ gradeBtn.addEventListener("click", () => {
   void gradeResume();
 });
 
+const navToggle = document.querySelector<HTMLButtonElement>("#nav-toggle");
+const headerNav = document.querySelector<HTMLElement>("#header-nav");
+
+function setMobileNavOpen(open: boolean): void {
+  if (!navToggle || !headerNav) return;
+  headerNav.classList.toggle("is-open", open);
+  navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+function closeMobileNav(): void {
+  setMobileNavOpen(false);
+}
+
+navToggle?.addEventListener("click", () => {
+  const open = navToggle.getAttribute("aria-expanded") !== "true";
+  setMobileNavOpen(open);
+});
+
+headerNav?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    closeMobileNav();
+  });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMobileNav();
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 960) closeMobileNav();
+});
+
 document.querySelector("#brand-home")?.addEventListener("click", () => {
+  closeMobileNav();
   setHasReport(false);
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
