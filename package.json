@@ -1,0 +1,28 @@
+{
+  "name": "tech-writer-resume-grader",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Free Technical Writer Resume Grader — ATS, impact, clarity, and role-fit scoring for World of Technical Writing.",
+  "license": "MIT",
+  "author": "meharshit",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @tw-resume-grader/rubric && npm run build -w @tw-resume-grader/grader && npm run build -w @tw-resume-grader/web",
+    "test": "npm run test -w @tw-resume-grader/rubric && npm run test -w @tw-resume-grader/grader && vitest run apps/web/rate-limit.test.ts",
+    "typecheck": "npm run typecheck -w @tw-resume-grader/rubric && npm run typecheck -w @tw-resume-grader/grader && npm run typecheck -w @tw-resume-grader/web",
+    "dev:web": "npm run dev -w @tw-resume-grader/web",
+    "grade": "npm run grade -w @tw-resume-grader/grader --"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

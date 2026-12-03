@@ -1,0 +1,27 @@
+{
+  "name": "@tw-resume-grader/grader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build -w @tw-resume-grader/rubric",
+    "test": "vitest run",
+    "grade": "node --import tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@tw-resume-grader/rubric": "0.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  }
+}

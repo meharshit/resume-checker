@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technical Writer Resume Grader</title>
+    <meta
+      name="description"
+      content="Grade a writing resume for ATS fit, impact, and role-specific depth. Free tool from World of Technical Writing."
+    />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Technical Writer Resume Grader" />
+    <meta property="og:title" content="Technical Writer Resume Grader" />
+    <meta
+      property="og:description"
+      content="Check your technical writer resume before a recruiter does."
+    />
+    <meta
+      property="og:image"
+      content="https://tech-writer-resume-grader.vercel.app/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:url"
+      content="https://tech-writer-resume-grader.vercel.app/"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Technical Writer Resume Grader"
+    />
+    <meta
+      name="twitter:description"
+      content="Check your technical writer resume before a recruiter does."
+    />
+    <meta
+      name="twitter:image"
+      content="https://tech-writer-resume-grader.vercel.app/og-image.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/products-section.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <button type="button" class="brand" id="brand-home" aria-label="Home">
+          <img class="brand-mark" src="/logo.png" width="22" height="22" alt="" />
+          <span>AI Resume Checker</span>
+        </button>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#method">How We Judge</a>
+          <a href="#learn">Learn</a>
+          <a
+            href="https://tech-writing.hashnode.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >World of Technical Writing ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <div class="progress-line" id="progress-line" hidden>
+      <div class="progress-line-fill" id="progress-line-fill"></div>
+    </div>
+
+    <main>
+      <section class="container hero">
+        <p class="ai-badge">AI Powered Resume Checker</p>
+        <h1>Resume <span class="mark">grader</span></h1>
+        <p class="lead">
+          Choose the role you’re aiming for, drop in a PDF or Word file, and get
+          fixes that point at real lines on the page.
+        </p>
+        <div class="role-row" id="role-row" role="group" aria-label="Role"></div>
+        <p class="role-blurb" id="role-blurb"></p>
+      </section>
+
+      <section class="container grade-workspace" id="grade-workspace">
+        <div class="upload-wrap">
+          <form class="upload-card" id="grade-form" onsubmit="return false;">
+            <h2>Upload</h2>
+            <p class="sub">PDF or DOCX only. Company, country, and salary are optional.</p>
+
+            <p class="field-label-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span class="label">Resume</span>
+            </p>
+            <label class="dropzone" id="dropzone" for="resume-file">
+              <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <strong id="file-name">Drop PDF or DOCX here</strong>
+              <span class="hint">Max 4 MB</span>
+              <input
+                id="resume-file"
+                type="file"
+                accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                hidden
+              />
+            </label>
+
+            <div class="targets">
+              <div class="field">
+                <label class="label" for="company">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                  Company <span class="opt">optional</span>
+                </label>
+                <input id="company" type="text" placeholder="Google" autocomplete="organization" />
+              </div>
+              <div class="field">
+                <label class="label" for="industry">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                  Industry <span class="opt">optional</span>
+                </label>
+                <input id="industry" type="text" placeholder="SaaS, healthcare, fintech…" />
+              </div>
+            </div>
+
+            <div class="targets jd-field">
+              <div class="field">
+                <label class="label" for="country">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  Country <span class="opt">optional</span>
+                </label>
+                <select id="country"></select>
+              </div>
+              <div class="field salary-field">
+                <label class="label" for="salary">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  Salary <span class="opt">optional</span>
+                </label>
+                <div class="salary-row">
+                  <select id="currency" aria-label="Currency"></select>
+                  <input id="salary" type="text" inputmode="numeric" placeholder="150000" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field jd-field">
+              <label class="label" for="job-description">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Job description <span class="opt">optional</span>
+              </label>
+              <textarea
+                id="job-description"
+                placeholder="Paste the posting for tighter keyword matching"
+              ></textarea>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="btn-solid wide" id="grade-btn">
+                <span class="btn-idle">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  Grade resume
+                </span>
+                <span class="btn-busy" hidden>
+                  <span class="spinner" aria-hidden="true"></span>
+                  Analyzing…
+                </span>
+              </button>
+              <p id="form-error" class="field-error" hidden></p>
+            </div>
+          </form>
+        </div>
+
+        <div class="results-stack" id="results">
+          <div class="empty-state" id="results-empty">
+            <div>
+              <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+              <p class="label">Results</p>
+              <p>Your analysis will show here after we grade your resume.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section-block" id="method">
+        <div class="section-intro">
+          <p class="label">Method</p>
+          <h2>What we judge</h2>
+          <p class="section-lead">
+            Each grade covers clarity, structure, depth, impact, and ATS fit.
+            Pick a role above and the tips match that job, not a generic writer
+            checklist.
+          </p>
+        </div>
+        <div class="method-table" role="table" aria-label="What we judge">
+          <div class="method-row method-row-first" role="row">
+            <span class="method-num" role="cell">01</span>
+            <svg class="method-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span class="method-name" role="cell">Clarity</span>
+            <div class="method-q" role="cell">
+              <p>Can a recruiter follow the work without guessing acronyms?</p>
+              <p class="method-signals">Plain language · acronym hygiene</p>
+            </div>
+            <span class="method-pts" role="cell">Role-weighted</span>
+          </div>
+          <div class="method-row" role="row">
+            <span class="method-num" role="cell">02</span>
+            <svg class="method-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="method-name" role="cell">Structure</span>
+            <div class="method-q" role="cell">
+              <p>Can humans and ATS scan the page in seconds?</p>
+              <p class="method-signals">Headings · bullets · length</p>
+            </div>
+            <span class="method-pts" role="cell">Role-weighted</span>
+          </div>
+          <div class="method-row" role="row">
+            <span class="method-num" role="cell">03</span>
+            <svg class="method-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18 8 4.5A2 2 0 0 1 22 8.4v7.2a2 2 0 0 1-1.17 1.82l-8 4.5a2 2 0 0 1-1.66 0l-8-4.5A2 2 0 0 1 2 15.6V8.4a2 2 0 0 1 1.17-1.82l8-4.5a2 2 0 0 1 1.66 0z"/><path d="M12 22V12"/><path d="m19.07 8.55-14.14 7.9"/><path d="m4.93 8.55 14.14 7.9"/></svg>
+            <span class="method-name" role="cell">Depth</span>
+            <div class="method-q" role="cell">
+              <p>Does the resume prove the stack for this role?</p>
+              <p class="method-signals">Tools · systems · role keywords</p>
+            </div>
+            <span class="method-pts" role="cell">Role-weighted</span>
+          </div>
+          <div class="method-row" role="row">
+            <span class="method-num" role="cell">04</span>
+            <svg class="method-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span class="method-name" role="cell">Impact</span>
+            <div class="method-q" role="cell">
+              <p>Are there outcomes, or only task lists?</p>
+              <p class="method-signals">Metrics · before/after</p>
+            </div>
+            <span class="method-pts" role="cell">Role-weighted</span>
+          </div>
+          <div class="method-row" role="row">
+            <span class="method-num" role="cell">05</span>
+            <svg class="method-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v6c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 11v6c0 1.7 4 3 9 3s9-1.3 9-3v-6"/></svg>
+            <span class="method-name" role="cell">ATS</span>
+            <div class="method-q" role="cell">
+              <p>Will a parser recover contacts, sections, and keywords?</p>
+              <p class="method-signals">Parseability · JD overlap</p>
+            </div>
+            <span class="method-pts" role="cell">Role-weighted</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section-block habits" id="tips">
+        <div class="section-intro">
+          <p class="label">Before you apply</p>
+          <h2>Three habits that help</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <svg class="step-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            <p class="step-num">01</p>
+            <h3>Impact over tasks</h3>
+            <p>
+              “Wrote docs” is weak. “Cut tickets 25% with troubleshooting guides”
+              gets read.
+            </p>
+          </div>
+          <div class="step">
+            <svg class="step-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+            <p class="step-num">02</p>
+            <h3>Paste the JD</h3>
+            <p>Keyword gaps mean more when they come from the real posting.</p>
+          </div>
+          <div class="step">
+            <svg class="step-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <p class="step-num">03</p>
+            <h3>Pick country and currency</h3>
+            <p>Salary advice follows the market you select, not a US default.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="learn" class="container products-section">
+        <div class="products-top">
+          <div class="section-intro">
+            <p class="label">From the author</p>
+            <h2>Go deeper after the grade</h2>
+          </div>
+          <p class="products-intro">
+            The grader shows the gaps. These guides help you close them with
+            rules, labs, and career tools you can reuse.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <article class="product-sheet">
+            <div class="product-cover" aria-hidden="true">
+              <p class="product-cover-kicker">Book</p>
+              <span class="product-cover-bar"></span>
+              <p class="product-cover-title">
+                The AI-Native<br />Technical <span class="hi">Writer</span>
+              </p>
+              <p class="product-cover-bottom">Harshit Satyaseel</p>
+            </div>
+            <p class="label">Book · EPUB and PDF</p>
+            <h3>The AI-Native Technical Writer</h3>
+            <p class="product-desc">
+              A practical guide to AI-powered API documentation, docs-as-code,
+              automation and agentic workflows.
+            </p>
+            <ul class="product-list">
+              <li>
+                <span class="tick">✓</span>
+                <span>Persistent AI rules and reusable agent skills</span>
+              </li>
+              <li>
+                <span class="tick">✓</span>
+                <span>Quality gates in CI/CD before review</span>
+              </li>
+              <li>
+                <span class="tick">✓</span>
+                <span>A field kit of templates you can copy</span>
+              </li>
+            </ul>
+            <div class="product-buy">
+              <p class="product-price">
+                <span class="product-price-was">₹1,599</span>
+                <span class="product-price-now">₹1,159</span>
+              </p>
+              <a
+                class="gumroad-button"
+                href="https://satyaseel.gumroad.com/l/ai-native-technical-writing"
+                rel="noopener"
+                >Get the book</a
+              >
+            </div>
+          </article>
+
+          <article class="product-sheet">
+            <div class="product-cover" aria-hidden="true">
+              <p class="product-cover-kicker">Course</p>
+              <span class="product-cover-bar"></span>
+              <p class="product-cover-title">
+                API docs<br /><span class="hi">with AI</span>
+              </p>
+              <p class="product-cover-bottom">Harshit Satyaseel</p>
+            </div>
+            <p class="label">Course · 18 labs</p>
+            <h3>Learn API Documentation with AI</h3>
+            <p class="product-desc">
+              From your first API call to a complete AI-assisted docs system,
+              built on one real project.
+            </p>
+            <ul class="product-list">
+              <li>
+                <span class="tick">✓</span>
+                <span>Document a full payments API from start to finish</span>
+              </li>
+              <li>
+                <span class="tick">✓</span>
+                <span>18 hands-on labs with done-when checklists</span>
+              </li>
+              <li>
+                <span class="tick">✓</span>
+                <span>Tools you keep: mock server, spec checker, drift script</span>
+              </li>
+            </ul>
+            <div class="product-buy">
+              <p class="product-price">
+                <span class="product-price-was">₹3,099</span>
+                <span class="product-price-now">₹2,599</span>
+              </p>
+              <a
+                class="gumroad-button"
+                href="https://satyaseel.gumroad.com/l/tlapqh"
+                rel="noopener"
+                >Get the course</a
+              >
+            </div>
+          </article>
+
+          <article class="product-sheet product-sheet-featured">
+            <div class="product-cover" aria-hidden="true">
+              <p class="product-recommended">Recommended</p>
+              <p class="product-cover-kicker">Bundle · 6 in 1</p>
+              <span class="product-cover-bar"></span>
+              <p class="product-cover-title">
+                AI Technical Writer<br /><span class="hi">Career Kit</span>
+              </p>
+              <p class="product-cover-bottom">Save 40%</p>
+            </div>
+            <p class="label">Bundle · best value</p>
+            <h3>The AI Technical Writer Career Kit</h3>
+            <p class="product-desc">
+              Six products in one bundle: the skills, the job and the tools.
+            </p>
+            <ul class="product-list">
+              <li>
+                <span class="tick">✓</span>
+                <span>The book and the API docs course</span>
+              </li>
+              <li>
+                <span class="tick">✓</span>
+                <span>Interview guide and resume templates kit</span>
+              </li>
+              <li>
+                <span class="tick">✓</span>
+                <span>PRD to Docs AI skill and 30 prompts</span>
+              </li>
+            </ul>
+            <div class="product-buy">
+              <p class="product-price">
+                <span class="product-price-was">₹5,574</span>
+                <span class="product-price-now">₹3,099</span>
+              </p>
+              <a
+                class="gumroad-button"
+                href="https://satyaseel.gumroad.com/l/lugozs"
+                rel="noopener"
+                >Get the bundle</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <b>Resume Grader</b> is a free tool from World of Technical Writing,
+          built by Harshit Satyaseel.
+        </p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+    <script src="https://gumroad.com/js/gumroad.js" defer></script>
+  </body>
+</html>
