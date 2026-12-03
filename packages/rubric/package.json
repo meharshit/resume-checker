@@ -13,12 +13,12 @@
     }
   },
   "scripts": {
-    "build": "npx tsc -p tsconfig.json",
-    "typecheck": "npx tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "pretest": "npm run build"
   },
-  "devDependencies": {
+  "dependencies": {
     "typescript": "^5.6.0"
   }
 }
